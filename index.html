@@ -3,328 +3,291 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مجموعة أدوات وحاسبات مجانية بالعربية والإنجليزية">
-<meta name="theme-color" content="#142c48">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Tools - أدوات وحاسبات مجانية وسهلة الاستخدام">
 <title>Smart Tools | أدوات ذكية</title>
 <style>
+:root {
+  --blue:#1769e0;
+  --dark:#12366b;
+  --light:#eef5ff;
+  --white:#fff;
+  --text:#24344d;
+  --muted:#718096;
+  --border:#e1eaf6;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#142c48;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:29px}
-header p{color:#d9e6f5}
-button{border:0;border-radius:9px;padding:12px 17px;background:#1768c4;color:white;font-size:15px;cursor:pointer}
-button:active{opacity:.8}
-nav{margin-top:15px}
-nav button{margin:3px}
-main{max-width:850px;margin:22px auto;padding:12px}
-.search{width:100%;padding:14px;border:1px solid #ccd5e1;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:18px 0}
-.tool{background:white;padding:18px;border-radius:13px;box-shadow:0 3px 12px #0000000c}
-.tool h3{margin-top:0}
-.tool p{color:#64748b;font-size:14px}
-.tool button{width:100%}
-.panel{display:none;background:white;padding:22px;border-radius:14px;margin:20px 0;box-shadow:0 3px 12px #0000000c}
-.panel.active{display:block}
-.panel h2{margin-top:0}
-input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
-label{font-weight:bold;font-size:14px}
-.result{background:#eaf3ff;color:#173e6c;padding:15px;border-radius:10px;margin-top:15px;line-height:1.9;overflow-wrap:anywhere}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.back{background:#64748b;margin-bottom:15px}
-.qr{display:block;max-width:220px;width:100%;margin:15px auto}
-footer{text-align:center;padding:25px;color:#64748b}
+body{
+  margin:0;background:#f5f8fd;color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
+}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:16px 6%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:bold;color:var(--blue)}
+.logo span{color:var(--dark)}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.lang{
+  background:var(--light);border:0;color:var(--blue);
+  padding:10px 16px;border-radius:10px;font-weight:bold;
+}
+.hero{
+  text-align:center;padding:55px 15px 35px;
+  background:linear-gradient(135deg,#eaf3ff,#fff);
+}
+.hero h1{font-size:34px;color:var(--dark);margin:0 0 12px}
+.hero p{color:var(--muted);font-size:16px}
+.search{
+  width:min(550px,90%);padding:15px 18px;
+  border:1px solid #d8e5f5;border-radius:13px;
+  margin-top:18px;outline:none;background:white;
+}
+.search:focus{border-color:var(--blue)}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.section-title{font-size:22px;color:var(--dark);margin-bottom:20px}
+.categories{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.category{
+  border:1px solid var(--border);background:white;
+  padding:9px 16px;border-radius:22px;color:var(--dark);
+}
+.category.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:20px;cursor:pointer;
+  transition:.2s;box-shadow:0 3px 12px #163d6810;
+}
+.card:hover{transform:translateY(-4px);border-color:#a8caff}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px;color:var(--dark)}
+.card p{font-size:14px;color:var(--muted);line-height:1.6}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:18px;padding:24px;margin-top:25px;
+  box-shadow:0 4px 16px #163d6810;
+}
+.panel h2{color:var(--dark);margin-top:0}
+.field{margin:15px 0}
+.field label{display:block;margin-bottom:7px;font-weight:bold;font-size:14px}
+.field input,.field select{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:10px;background:#fff;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.action{
+  background:var(--blue);color:white;border:0;
+  padding:12px 20px;border-radius:10px;font-weight:bold;
+  margin-top:8px;
+}
+.action:hover{background:#1055bd}
+.result{
+  background:var(--light);padding:14px;border-radius:10px;
+  margin-top:15px;color:var(--dark);font-weight:bold;
+  line-height:1.8;overflow-wrap:anywhere;
+}
 .hidden{display:none}
-@media(max-width:420px){.row{grid-template-columns:1fr}}
+.back{background:#edf3fc;color:var(--dark);border:0;padding:9px 14px;border-radius:9px;margin-bottom:15px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:600px){
+ .hero{padding:40px 12px 28px}
+ .hero h1{font-size:27px}
+ header{padding:13px 16px}
+ .panel{padding:17px}
+}
 </style>
 </head>
 <body>
-
 <header>
-<h1 id="siteTitle">أدوات ذكية</h1>
-<p id="siteSub">كل أدواتك وحاسباتك المجانية في مكان واحد</p>
-<nav>
-<button onclick="setLang('ar')">العربية</button>
-<button onclick="setLang('en')">English</button>
-</nav>
+  <div class="logo">Smart <span>Tools</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
 </header>
 
-<main>
-<input class="search" id="search" placeholder="ابحث عن أداة..." oninput="filterTools()">
-
-<div class="grid" id="toolGrid">
-
-<div class="tool" data-name="age">
-<h3 data-ar="🎂 حاسبة العمر" data-en="🎂 Age Calculator">🎂 حاسبة العمر</h3>
-<p data-ar="احسب عمرك بالسنوات والأشهر والأيام" data-en="Calculate your age in years, months and days">احسب عمرك بالسنوات والأشهر والأيام</p>
-<button onclick="openTool('age')">افتح الأداة</button>
-</div>
-
-<div class="tool" data-name="percent">
-<h3 data-ar="📊 حاسبة النسبة المئوية" data-en="📊 Percentage Calculator">📊 حاسبة النسبة المئوية</h3>
-<p data-ar="احسب النسب والزيادة والنقصان" data-en="Calculate percentages and changes">احسب النسب والزيادة والنقصان</p>
-<button onclick="openTool('percent')">افتح الأداة</button>
-</div>
-
-<div class="tool" data-name="discount">
-<h3 data-ar="🏷️ حاسبة الخصومات" data-en="🏷️ Discount Calculator">🏷️ حاسبة الخصومات</h3>
-<p data-ar="اعرف السعر بعد الخصم" data-en="Find the price after discount">اعرف السعر بعد الخصم</p>
-<button onclick="openTool('discount')">افتح الأداة</button>
-</div>
-
-<div class="tool" data-name="units">
-<h3 data-ar="📏 تحويل الوحدات" data-en="📏 Unit Converter">📏 تحويل الوحدات</h3>
-<p data-ar="تحويل الطول والوزن ودرجة الحرارة" data-en="Convert length, weight and temperature">تحويل الطول والوزن ودرجة الحرارة</p>
-<button onclick="openTool('units')">افتح الأداة</button>
-</div>
-
-<div class="tool" data-name="dates">
-<h3 data-ar="📅 حاسبة التاريخ" data-en="📅 Date Calculator">📅 حاسبة التاريخ</h3>
-<p data-ar="احسب عدد الأيام بين تاريخين" data-en="Calculate days between two dates">احسب عدد الأيام بين تاريخين</p>
-<button onclick="openTool('dates')">افتح الأداة</button>
-</div>
-
-<div class="tool" data-name="qr">
-<h3 data-ar="🔳 مولد QR Code" data-en="🔳 QR Code Generator">🔳 مولد QR Code</h3>
-<p data-ar="أنشئ رمزاً لرابط أو نص" data-en="Create a code for a link or text">أنشئ رمزاً لرابط أو نص</p>
-<button onclick="openTool('qr')">افتح الأداة</button>
-</div>
-
-</div>
-
-<!-- AGE -->
-<section class="panel" id="age">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="🎂 حاسبة العمر" data-en="🎂 Age Calculator">🎂 حاسبة العمر</h2>
-<label data-ar="تاريخ الميلاد" data-en="Date of birth">تاريخ الميلاد</label>
-<input type="date" id="birth">
-<button onclick="calculateAge()" data-ar="احسب العمر" data-en="Calculate age">احسب العمر</button>
-<div class="result hidden" id="ageResult"></div>
+<section class="hero">
+  <h1 id="heroTitle">كل الأدوات الذكية في مكان واحد</h1>
+  <p id="heroDesc">حاسبات وأدوات مجانية وسهلة الاستخدام</p>
+  <input class="search" id="search" placeholder="ابحث عن أداة..." oninput="filterTools()">
 </section>
 
-<!-- PERCENT -->
-<section class="panel" id="percent">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="📊 حاسبة النسبة المئوية" data-en="📊 Percentage Calculator">📊 حاسبة النسبة المئوية</h2>
-<label data-ar="الرقم" data-en="Number">الرقم</label>
-<input type="number" id="pNum" placeholder="مثلاً 20">
-<label data-ar="من أصل" data-en="Out of">من أصل</label>
-<input type="number" id="pTotal" placeholder="مثلاً 100">
-<button onclick="calculatePercent()" data-ar="احسب النسبة" data-en="Calculate percentage">احسب النسبة</button>
-<div class="result hidden" id="pResult"></div>
-</section>
+<main class="container">
+  <h2 class="section-title" id="toolsTitle">اكتشف الأدوات</h2>
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="toolGrid"></div>
 
-<!-- DISCOUNT -->
-<section class="panel" id="discount">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="🏷️ حاسبة الخصومات" data-en="🏷️ Discount Calculator">🏷️ حاسبة الخصومات</h2>
-<label data-ar="السعر الأصلي" data-en="Original price">السعر الأصلي</label>
-<input type="number" id="price" placeholder="200">
-<label data-ar="نسبة الخصم %" data-en="Discount percentage %">نسبة الخصم %</label>
-<input type="number" id="discountValue" placeholder="25">
-<button onclick="calculateDiscount()" data-ar="احسب السعر" data-en="Calculate price">احسب السعر</button>
-<div class="result hidden" id="discountResult"></div>
-</section>
-
-<!-- UNITS -->
-<section class="panel" id="units">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="📏 تحويل الوحدات" data-en="📏 Unit Converter">📏 تحويل الوحدات</h2>
-<label data-ar="نوع التحويل" data-en="Category">نوع التحويل</label>
-<select id="unitType" onchange="updateUnits()">
-<option value="length">الطول / Length</option>
-<option value="weight">الوزن / Weight</option>
-<option value="temp">الحرارة / Temperature</option>
-</select>
-<label data-ar="القيمة" data-en="Value">القيمة</label>
-<input type="number" id="unitValue" placeholder="أدخل القيمة">
-<div class="row">
-<div>
-<label data-ar="من" data-en="From">من</label>
-<select id="unitFrom"></select>
-</div>
-<div>
-<label data-ar="إلى" data-en="To">إلى</label>
-<select id="unitTo"></select>
-</div>
-</div>
-<button onclick="convertUnit()" data-ar="تحويل" data-en="Convert">تحويل</button>
-<div class="result hidden" id="unitResult"></div>
-</section>
-
-<!-- DATES -->
-<section class="panel" id="dates">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="📅 حاسبة التاريخ" data-en="📅 Date Calculator">📅 حاسبة التاريخ</h2>
-<label data-ar="التاريخ الأول" data-en="First date">التاريخ الأول</label>
-<input type="date" id="date1">
-<label data-ar="التاريخ الثاني" data-en="Second date">التاريخ الثاني</label>
-<input type="date" id="date2">
-<button onclick="calculateDates()" data-ar="احسب الفرق" data-en="Calculate difference">احسب الفرق</button>
-<div class="result hidden" id="dateResult"></div>
-</section>
-
-<!-- QR -->
-<section class="panel" id="qr">
-<button class="back" onclick="goHome()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-<h2 data-ar="🔳 مولد QR Code" data-en="🔳 QR Code Generator">🔳 مولد QR Code</h2>
-<label data-ar="أدخلي رابطاً أو نصاً" data-en="Enter a link or text">أدخلي رابطاً أو نصاً</label>
-<input type="text" id="qrText" placeholder="https://example.com">
-<button onclick="makeQR()" data-ar="إنشاء الرمز" data-en="Generate QR Code">إنشاء الرمز</button>
-<div id="qrResult" class="result hidden"></div>
-</section>
-
+  <section class="panel hidden" id="toolPanel">
+    <button class="back" onclick="goHome()" id="backBtn">← العودة للأدوات</button>
+    <div id="toolContent"></div>
+  </section>
 </main>
 
-<footer>Smart Tools © 2026</footer>
+<footer>© 2026 Smart Tools — Simple, Smart and Free</footer>
 
 <script>
-let lang='ar';
+let lang="ar";
+let category="all";
+let currentTool="";
 
-function setLang(l){
-lang=l;
-document.documentElement.lang=l;
-document.documentElement.dir=l==='ar'?'rtl':'ltr';
-document.getElementById('siteTitle').textContent=l==='ar'?'أدوات ذكية':'Smart Tools';
-document.getElementById('siteSub').textContent=l==='ar'?'كل أدواتك وحاسباتك المجانية في مكان واحد':'All your free tools and calculators in one place';
-document.getElementById('search').placeholder=l==='ar'?'ابحث عن أداة...':'Search for a tool...';
-document.querySelectorAll('[data-ar]').forEach(el=>{
-el.textContent=el.dataset[l];
-});
-filterTools();
-updateUnits();
+const tools=[
+ {id:"age",icon:"🎂",cat:"calc",ar:"حاسبة العمر",en:"Age Calculator",da:"احسب عمرك بالتفصيل",de:"Calculate your age"},
+ {id:"percent",icon:"📊",cat:"calc",ar:"حاسبة النسبة المئوية",en:"Percentage Calculator",da:"احسب النسب المئوية بسهولة",de:"Calculate percentages easily"},
+ {id:"discount",icon:"🏷️",cat:"calc",ar:"حاسبة الخصم",en:"Discount Calculator",da:"احسب السعر بعد الخصم",de:"Calculate discounted prices"},
+ {id:"units",icon:"📏",cat:"convert",ar:"تحويل الوحدات",en:"Unit Converter",da:"تحويل الطول والوزن والحرارة",de:"Convert length, weight and temperature"},
+ {id:"dates",icon:"📅",cat:"calc",ar:"الفرق بين تاريخين",en:"Date Difference",da:"احسب المدة بين تاريخين",de:"Calculate the time between two dates"},
+ {id:"qr",icon:"🔳",cat:"other",ar:"مولد QR Code",en:"QR Code Generator",da:"أنشئ رمز QR للنصوص والروابط",de:"Create QR codes for text and links"}
+];
+
+function t(ar,en){return lang==="ar"?ar:en}
+function toggleLang(){
+ lang=lang==="ar"?"en":"ar";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("langBtn").textContent=t("English","العربية");
+ document.getElementById("heroTitle").textContent=t("كل الأدوات الذكية في مكان واحد","All Smart Tools in One Place");
+ document.getElementById("heroDesc").textContent=t("حاسبات وأدوات مجانية وسهلة الاستخدام","Free and easy-to-use calculators and tools");
+ document.getElementById("toolsTitle").textContent=t("اكتشف الأدوات","Explore Tools");
+ document.getElementById("search").placeholder=t("ابحث عن أداة...","Search for a tool...");
+ document.getElementById("backBtn").textContent=t("← العودة للأدوات","← Back to tools");
+ renderCategories();renderTools();
+ if(currentTool)openTool(currentTool);
 }
-
-function openTool(id){
-document.getElementById('toolGrid').classList.add('hidden');
-document.getElementById('search').classList.add('hidden');
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+function renderCategories(){
+ const cats=[
+  ["all",t("الكل","All")],["calc",t("الحاسبات","Calculators")],
+  ["convert",t("التحويل","Converters")],["other",t("أدوات أخرى","Other tools")]
+ ];
+ document.getElementById("categories").innerHTML=cats.map(c=>
+ `<button class="category ${category===c[0]?"active":""}" onclick="setCategory('${c[0]}')">${c[1]}</button>`
+ ).join("");
 }
-
+function setCategory(c){category=c;renderCategories();renderTools()}
+function filterTools(){renderTools()}
+function renderTools(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=tools.filter(x=>(category==="all"||x.cat===category)&&
+ (x[lang].toLowerCase().includes(q)||x.id.includes(q)));
+ document.getElementById("toolGrid").innerHTML=list.map(x=>`
+ <div class="card" onclick="openTool('${x.id}')">
+ <div class="emoji">${x.icon}</div><h3>${x[lang]}</h3>
+ <p>${lang==="ar"?x.da:x.de}</p></div>`).join("")||
+ `<p>${t("لا توجد أدوات مطابقة","No matching tools found")}</p>`;
+}
 function goHome(){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById('toolGrid').classList.remove('hidden');
-document.getElementById('search').classList.remove('hidden');
-window.scrollTo(0,0);
+ currentTool="";
+ document.getElementById("toolPanel").classList.add("hidden");
+ document.getElementById("toolGrid").classList.remove("hidden");
+ document.getElementById("categories").classList.remove("hidden");
+ document.getElementById("toolsTitle").classList.remove("hidden");
 }
-
-function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.tool').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
-});
+function showPanel(title,html){
+ document.getElementById("toolGrid").classList.add("hidden");
+ document.getElementById("categories").classList.add("hidden");
+ document.getElementById("toolsTitle").classList.add("hidden");
+ document.getElementById("toolPanel").classList.remove("hidden");
+ document.getElementById("toolContent").innerHTML="<h2>"+title+"</h2>"+html;
 }
-
-function show(id,html){
-let el=document.getElementById(id);
-el.innerHTML=html;
-el.classList.remove('hidden');
+function result(id,msg){document.getElementById(id).innerHTML=msg}
+function openTool(id){
+ currentTool=id;
+ const x=tools.find(a=>a.id===id);
+ let h="";
+ if(id==="age"){
+ h=`<div class="field"><label>${t("تاريخ ميلادك","Your date of birth")}</label><input type="date" id="birth"></div>
+ <button class="action" onclick="calcAge()">${t("احسب عمري","Calculate age")}</button><div class="result" id="out"></div>`;
+ }
+ if(id==="percent"){
+ h=`<div class="field"><label>${t("القيمة","Value")}</label><input type="number" id="p1"></div>
+ <div class="field"><label>${t("النسبة المئوية (%)","Percentage (%)")}</label><input type="number" id="p2"></div>
+ <button class="action" onclick="calcPercent()">${t("احسب","Calculate")}</button><div class="result" id="out"></div>`;
+ }
+ if(id==="discount"){
+ h=`<div class="field"><label>${t("السعر الأصلي","Original price")}</label><input type="number" id="price"></div>
+ <div class="field"><label>${t("نسبة الخصم (%)","Discount (%)")}</label><input type="number" id="disc"></div>
+ <button class="action" onclick="calcDiscount()">${t("احسب السعر","Calculate price")}</button><div class="result" id="out"></div>`;
+ }
+ if(id==="units"){
+ h=`<div class="field"><label>${t("نوع التحويل","Conversion type")}</label>
+ <select id="unitType" onchange="updateUnits()"><option value="length">${t("الطول","Length")}</option><option value="weight">${t("الوزن","Weight")}</option><option value="temp">${t("الحرارة","Temperature")}</option></select></div>
+ <div class="field"><label>${t("القيمة","Value")}</label><input type="number" id="uv" value="1"></div>
+ <div class="field"><label>${t("من","From")}</label><select id="from"></select></div>
+ <div class="field"><label>${t("إلى","To")}</label><select id="to"></select></div>
+ <button class="action" onclick="convertUnit()">${t("تحويل","Convert")}</button><div class="result" id="out"></div>`;
+ }
+ if(id==="dates"){
+ h=`<div class="field"><label>${t("التاريخ الأول","First date")}</label><input type="date" id="d1"></div>
+ <div class="field"><label>${t("التاريخ الثاني","Second date")}</label><input type="date" id="d2"></div>
+ <button class="action" onclick="dateDiff()">${t("احسب الفرق","Calculate difference")}</button><div class="result" id="out"></div>`;
+ }
+ if(id==="qr"){
+ h=`<div class="field"><label>${t("اكتب نصاً أو رابطاً","Enter text or URL")}</label><input id="qrtext" placeholder="https://example.com"></div>
+ <button class="action" onclick="makeQR()">${t("إنشاء QR Code","Generate QR Code")}</button><div class="result" id="out"></div>`;
+ }
+ showPanel(x[lang],h);
+ if(id==="units")updateUnits();
 }
-
-function calculateAge(){
-let v=document.getElementById('birth').value;
-if(!v){alert(lang==='ar'?'أدخلي تاريخ الميلاد':'Enter your birth date');return;}
-let b=new Date(v+'T00:00:00');
-let t=new Date();
-t.setHours(0,0,0,0);
-if(b>t){alert(lang==='ar'?'التاريخ في المستقبل':'Date is in the future');return;}
-let y=t.getFullYear()-b.getFullYear();
-let m=t.getMonth()-b.getMonth();
-let d=t.getDate()-b.getDate();
-if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}
-if(m<0){y--;m+=12;}
-show('ageResult',lang==='ar'?
-`عمرك هو: <strong>${y} سنة و${m} شهر و${d} يوم</strong>`:
-`Your age is: <strong>${y} years, ${m} months and ${d} days</strong>`);
+function calcAge(){
+ const v=document.getElementById("birth").value;
+ if(!v)return result("out",t("أدخل تاريخ الميلاد أولاً","Enter your birth date first"));
+ const b=new Date(v+"T00:00:00"),now=new Date();
+ if(b>now)return result("out",t("تاريخ الميلاد غير صحيح","Invalid birth date"));
+ let y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ result("out",t(`عمرك: ${y} سنة و${m} شهر و${d} يوم`,`Your age: ${y} years, ${m} months and ${d} days`));
 }
-
-function calculatePercent(){
-let n=Number(document.getElementById('pNum').value);
-let t=Number(document.getElementById('pTotal').value);
-if(!document.getElementById('pNum').value||!document.getElementById('pTotal').value||t===0){
-alert(lang==='ar'?'أدخلي أرقاماً صحيحة والمجموع لا يساوي صفراً':'Enter valid numbers; total cannot be zero');return;
+function calcPercent(){
+ let a=Number(document.getElementById("p1").value),b=Number(document.getElementById("p2").value);
+ if(!document.getElementById("p1").value||!document.getElementById("p2").value)return result("out",t("أدخل القيمتين","Enter both values"));
+ result("out",`${b}% ${t("من","of")} ${a} = ${(a*b/100).toFixed(2)}`);
 }
-let r=n/t*100;
-show('pResult',lang==='ar'?`النسبة المئوية: <strong>${r.toFixed(2)}%</strong>`:`Percentage: <strong>${r.toFixed(2)}%</strong>`);
+function calcDiscount(){
+ let p=Number(document.getElementById("price").value),d=Number(document.getElementById("disc").value);
+ if(p<0||d<0||d>100||!document.getElementById("price").value||!document.getElementById("disc").value)return result("out",t("أدخل سعراً وخصماً صحيحين (0 إلى 100)","Enter a valid price and discount (0 to 100)"));
+ result("out",t(`السعر بعد الخصم: ${(p-p*d/100).toFixed(2)} — قيمة الخصم: ${(p*d/100).toFixed(2)}`,`Price after discount: ${(p-p*d/100).toFixed(2)} — You save: ${(p*d/100).toFixed(2)}`));
 }
-
-function calculateDiscount(){
-let p=Number(document.getElementById('price').value);
-let d=Number(document.getElementById('discountValue').value);
-if(!document.getElementById('price').value||!document.getElementById('discountValue').value||p<0||d<0||d>100){
-alert(lang==='ar'?'أدخلي سعراً صحيحاً وخصماً بين 0 و100':'Enter a valid price and discount from 0 to 100');return;
-}
-let saving=p*d/100;
-let final=p-saving;
-show('discountResult',lang==='ar'?
-`قيمة الخصم: <strong>${saving.toFixed(2)}</strong><br>السعر بعد الخصم: <strong>${final.toFixed(2)}</strong>`:
-`Discount amount: <strong>${saving.toFixed(2)}</strong><br>Final price: <strong>${final.toFixed(2)}</strong>`);
-}
-
-const unitData={
-length:[
-['m','متر','Meter',1],['km','كيلومتر','Kilometer',1000],
-['cm','سنتيمتر','Centimeter',0.01],['mm','ملليمتر','Millimeter',0.001],
-['mile','ميل','Mile',1609.344],['ft','قدم','Foot',0.3048]
-],
-weight:[
-['kg','كيلوجرام','Kilogram',1],['g','جرام','Gram',0.001],
-['lb','رطل','Pound',0.45359237],['oz','أونصة','Ounce',0.0283495]
-],
-temp:[
-['C','مئوية','Celsius'],['F','فهرنهايت','Fahrenheit'],['K','كلفن','Kelvin']
-]
+const unitOptions={
+ length:[["m","Meter"],["km","Kilometer"],["cm","Centimeter"],["mm","Millimeter"],["mi","Mile"],["ft","Foot"]],
+ weight:[["kg","Kilogram"],["g","Gram"],["mg","Milligram"],["lb","Pound"]],
+ temp:[["C","Celsius"],["F","Fahrenheit"],["K","Kelvin"]]
 };
-
 function updateUnits(){
-let type=document.getElementById('unitType').value;
-let options=unitData[type];
-['unitFrom','unitTo'].forEach((id,index)=>{
-let s=document.getElementById(id);
-s.innerHTML=options.map((u,i)=>`<option value="${u[0]}">${lang==='ar'?u[1]:u[2]}</option>`).join('');
-s.selectedIndex=index===0?0:Math.min(1,options.length-1);
-});
+ const type=document.getElementById("unitType").value;
+ ["from","to"].forEach(id=>{
+ document.getElementById(id).innerHTML=unitOptions[type].map(u=>`<option value="${u[0]}">${u[lang==="ar"?0:1]}</option>`).join("");
+ });
+ if(type==="length")document.getElementById("to").value="km";
+ if(type==="weight")document.getElementById("to").value="g";
+ if(type==="temp")document.getElementById("to").value="F";
 }
-
 function convertUnit(){
-let type=document.getElementById('unitType').value;
-let v=document.getElementById('unitValue').value;
-let from=document.getElementById('unitFrom').value;
-let to=document.getElementById('unitTo').value;
-if(v===''||!Number.isFinite(Number(v))){alert(lang==='ar'?'أدخلي قيمة صحيحة':'Enter a valid value');return;}
-let n=Number(v),result;
-if(type==='temp'){
-let c=from==='C'?n:from==='F'?(n-32)*5/9:n-273.15;
-result=to==='C'?c:to==='F'?c*9/5+32:c+273.15;
-}else{
-let a=unitData[type].find(u=>u[0]===from)[3];
-let b=unitData[type].find(u=>u[0]===to)[3];
-result=n*a/b;
+ let v=Number(document.getElementById("uv").value),type=document.getElementById("unitType").value;
+ let a=document.getElementById("from").value,b=document.getElementById("to").value;
+ let factors={m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,kg:1,g:.001,mg:.000001,lb:.45359237};
+ let answer;
+ if(type==="temp"){
+ let c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;
+ answer=b==="C"?c:b==="F"?c*9/5+32:c+273.15;
+ }else answer=v*factors[a]/factors[b];
+ result("out",`${answer.toFixed(4)} ${b}`);
 }
-show('unitResult',lang==='ar'?`النتيجة: <strong>${result.toLocaleString('en-US',{maximumFractionDigits:6})}</strong>`:`Result: <strong>${result.toLocaleString('en-US',{maximumFractionDigits:6})}</strong>`);
+function dateDiff(){
+ let a=document.getElementById("d1").value,b=document.getElementById("d2").value;
+ if(!a||!b)return result("out",t("أدخل التاريخين","Enter both dates"));
+ let days=Math.abs(Math.round((new Date(a+"T00:00:00")-new Date(b+"T00:00:00"))/86400000));
+ result("out",t(`الفارق: ${days} يوم`,`Difference: ${days} days`));
 }
-
-function calculateDates(){
-let a=document.getElementById('date1').value;
-let b=document.getElementById('date2').value;
-if(!a||!b){alert(lang==='ar'?'اختاري التاريخين':'Choose both dates');return;}
-let d1=new Date(a+'T00:00:00');
-let d2=new Date(b+'T00:00:00');
-let days=Math.abs(Math.round((d2-d1)/86400000));
-show('dateResult',lang==='ar'?`الفارق بين التاريخين: <strong>${days} يوماً</strong>`:`Difference: <strong>${days} days</strong>`);
-}
-
 function makeQR(){
-let value=document.getElementById('qrText').value.trim();
-if(!value){alert(lang==='ar'?'أدخلي نصاً أو رابطاً':'Enter text or a link');return;}
-let url='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data='+encodeURIComponent(value);
-let label=lang==='ar'?'رمز QR الخاص بك':'Your QR Code';
-show('qrResult',`<strong>${label}</strong><img class="qr" src="${url}" alt="QR Code"><a href="${url}" target="_blank" rel="noopener">${lang==='ar'?'فتح الصورة':'Open image'}</a>`);
+ let value=document.getElementById("qrtext").value.trim();
+ if(!value)return result("out",t("اكتب النص أو الرابط أولاً","Enter text or URL first"));
+ let url="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(value);
+ result("out",`<img src="${url}" alt="QR Code" style="max-width:220px;background:white;padding:8px;border-radius:8px"><br><a href="${url}" target="_blank" rel="noopener">${t("فتح صورة الرمز","Open QR image")}</a>`);
 }
-
-updateUnits();
+renderCategories();renderTools();
 </script>
 </body>
 </html>
