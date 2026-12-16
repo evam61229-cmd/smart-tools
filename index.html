@@ -3,23 +3,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="أدوات وحاسبات مجانية بالعربية والإنجليزية">
-<title>أدوات ذكية | Smart Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Tools - أدوات ذكية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#17243a}
-header{background:#142c48;color:white;padding:25px 15px;text-align:center}
+body{margin:0;font-family:Arial;background:#f3f6fb;color:#17243a}
+header{background:#142c48;color:white;text-align:center;padding:25px 12px}
 header h1{margin:0 0 10px}
-nav{display:flex;justify-content:center;gap:12px;margin-top:15px}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;background:#1768c4;color:white;font-size:15px}
-main{max-width:850px;margin:30px auto;padding:15px}
-.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:22px}
-.card{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 12px #0000000c}
-.card h3{margin-top:0}
-.card button{width:100%;margin-top:10px}
-footer{text-align:center;padding:25px;color:#667}
+button{border:0;border-radius:9px;padding:12px 18px;background:#1768c4;color:white;font-size:16px;cursor:pointer}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:14px;box-shadow:0 3px 12px #0001}
+input{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.result{background:#eaf3ff;padding:15px;border-radius:10px;margin-top:15px;line-height:2}
+nav{margin-top:15px}
+nav button{margin:4px}
+footer{text-align:center;color:#777;padding:25px}
 </style>
 </head>
 <body>
@@ -31,45 +29,81 @@ footer{text-align:center;padding:25px;color:#667}
 <button onclick="setLang('en')">English</button>
 </nav>
 </header>
+
 <main>
-<input class="search" id="search" placeholder="ابحث عن أداة..." oninput="filterTools()">
-<div class="grid" id="tools"></div>
+<section class="card">
+<h2 id="ageTitle">حاسبة العمر</h2>
+<p id="ageDescription">أدخلي تاريخ ميلادك لمعرفة عمرك بالتفصيل.</p>
+<label id="dateLabel" for="birth">تاريخ الميلاد</label>
+<input type="date" id="birth">
+<button id="calculate" onclick="calculateAge()">احسبي عمري</button>
+<div id="result" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2 id="otherTitle">أدوات أخرى</h2>
+<p id="otherDescription">نعمل على إضافة المزيد من الأدوات المجانية قريباً.</p>
+</section>
 </main>
+
 <footer>Smart Tools © 2026</footer>
+
 <script>
 let lang='ar';
-const data=[
-{ar:'حاسبة العمر',en:'Age Calculator'},
-{ar:'حاسبة النسبة المئوية',en:'Percentage Calculator'},
-{ar:'حاسبة الخصومات',en:'Discount Calculator'},
-{ar:'تحويل الوحدات',en:'Unit Converter'},
-{ar:'حساب الأيام بين تاريخين',en:'Date Difference'},
-{ar:'مولد QR Code',en:'QR Code Generator'}
-];
+
 function setLang(l){
 lang=l;
 document.documentElement.lang=l;
 document.documentElement.dir=l==='ar'?'rtl':'ltr';
+
 document.getElementById('title').textContent=l==='ar'?'أدوات ذكية':'Smart Tools';
 document.getElementById('subtitle').textContent=l==='ar'?'أدوات وحاسبات مجانية في مكان واحد':'Free tools and calculators in one place';
-document.getElementById('search').placeholder=l==='ar'?'ابحث عن أداة...':'Search for a tool...';
-render();
+document.getElementById('ageTitle').textContent=l==='ar'?'حاسبة العمر':'Age Calculator';
+document.getElementById('ageDescription').textContent=l==='ar'?'أدخلي تاريخ ميلادك لمعرفة عمرك بالتفصيل.':'Enter your birth date to calculate your age.';
+document.getElementById('dateLabel').textContent=l==='ar'?'تاريخ الميلاد':'Date of birth';
+document.getElementById('calculate').textContent=l==='ar'?'احسبي عمري':'Calculate my age';
+document.getElementById('otherTitle').textContent=l==='ar'?'أدوات أخرى':'Other Tools';
+document.getElementById('otherDescription').textContent=l==='ar'?'نعمل على إضافة المزيد من الأدوات المجانية قريباً.':'More free tools are coming soon.';
+document.getElementById('result').hidden=true;
 }
-function render(){
-document.getElementById('tools').innerHTML=data.map((t,i)=>
-`<div class="card"><h3>${t[lang]}</h3><p>${lang==='ar'?'أداة مجانية وسهلة الاستخدام':'Free and easy to use tool'}</p><button onclick="openTool(${i})">${lang==='ar'?'افتح الأداة':'Open tool'}</button></div>`
-).join('');
+
+function calculateAge(){
+const value=document.getElementById('birth').value;
+const result=document.getElementById('result');
+
+if(!value){
+alert(lang==='ar'?'من فضلك أدخلي تاريخ الميلاد':'Please enter your birth date');
+return;
 }
-function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach((c,i)=>{
-c.style.display=(data[i][lang].toLowerCase().includes(q))?'block':'none';
-});
+
+const birth=new Date(value+'T00:00:00');
+const today=new Date();
+today.setHours(0,0,0,0);
+
+if(birth>today){
+alert(lang==='ar'?'تاريخ الميلاد لا يمكن أن يكون في المستقبل':'Birth date cannot be in the future');
+return;
 }
-function openTool(i){
-alert(lang==='ar'?'سنضيف هذه الأداة قريباً!':'This tool will be added soon!');
+
+let years=today.getFullYear()-birth.getFullYear();
+let months=today.getMonth()-birth.getMonth();
+let days=today.getDate()-birth.getDate();
+
+if(days<0){
+months--;
+days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
 }
-render();
+if(months<0){
+years--;
+months+=12;
+}
+
+result.innerHTML=lang==='ar'
+?'<strong>عمرك هو:</strong><br>'+years+' سنة و '+months+' شهر و '+days+' يوم'
+:'<strong>Your age is:</strong><br>'+years+' years, '+months+' months and '+days+' days';
+
+result.hidden=false;
+}
 </script>
 </body>
 </html>
